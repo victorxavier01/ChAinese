@@ -1,21 +1,14 @@
-"""
-ChAInese — Configuração global do módulo de Captura + OCR.
-
-Todo parâmetro que afeta performance ou comportamento está centralizado aqui
-para a calibração (region, teclas, thresholds) não exigir mexer no código.
-"""
-
 from __future__ import annotations
 
 # ---------------------------------------------------------------------------
 # Região de captura
 # ---------------------------------------------------------------------------
-# None  -> captura o monitor onde está o MOUSE no momento do F9 (a tela
-#          "ativa", onde o jogo está sendo visto); a etapa `det` do
+# None  -> captura o monitor onde está o RATO no momento do F9 (o ecrã
+#          "ativo", onde o jogo está a ser visto); a etapa `det` do
 #          PaddleOCR encontra sozinha onde está o texto (modo padrão).
 # dict  -> região fixa {"left", "top", "width", "height"} em pixels
 #          (coordenadas do desktop virtual: origin 0,0 no monitor mais à
-#          esquerda), override/fallback se a captura a tela inteira ficar
+#          esquerda), override/fallback se a captura a ecrã inteiro ficar
 #          lenta para o caso de uso (mais pixels = OCR mais lento).
 SCAN_REGION: dict[str, int] | None = None
 
@@ -24,7 +17,7 @@ SCAN_REGION: dict[str, int] | None = None
 # ---------------------------------------------------------------------------
 # Definidas em main.py via chainese.hotkeys (Win32 RegisterHotKey
 # funcionam SEM Administrador):
-#   F9     -> captura + OCR (raramente usada pelos jogos, fácil com a mão no mouse)
+#   F9     -> captura + OCR (raramente usada pelos jogos, fácil com a mão no rato)
 #   Ctrl+Q -> sair
 
 # ---------------------------------------------------------------------------
@@ -33,7 +26,7 @@ SCAN_REGION: dict[str, int] | None = None
 OCR_LANG: str = "ch"    # chinês simplificado (o modelo PP-OCRv6 cobre EN no mesmo modelo)
 OCR_DEVICE: str = "cpu" # CPU: previsível e não disputa VRAM com o jogo
 
-# Thresholds da detecção de texto (etapa `det`).
+# Thresholds da deteção de texto (etapa `det`).
 #  * Texto do diálogo não é detetado?  -> baixa DET_THRESH.
 #  * Excesso de falsos positivos?      -> sobe DET_THRESH e/ou BOX_THRESH.
 DET_THRESH: float = 0.3     # confiança mínima para um pixel contar como "texto"

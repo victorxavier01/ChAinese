@@ -53,8 +53,6 @@ class DetectedText:
 
     @property
     def bbox(self) -> str:
-        """Bounding box axis-aligned "x0,y0-x1,y1" — com captura a tela
-        inteira, estas são diretamente coordenadas da tela."""
         x0, y0 = self.box.min(axis=0)
         x1, y1 = self.box.max(axis=0)
         return f"({x0},{y0})-({x1},{y1})"
@@ -96,8 +94,6 @@ def _to_quad(points: Any) -> np.ndarray:
 
 
 def _field(res: Any, name: str, default: Any) -> Any:
-    """Lê um campo do Result do PaddleOCR (dict-like) com fallback por
-    defeito — tolerante a variações de nome entre versões."""
     try:
         value = res[name]
     except (KeyError, TypeError):
@@ -129,7 +125,7 @@ class TextRecognizer:
                 use_doc_orientation_classify=False,  # sem classificação de rotação
                 use_doc_unwarping=False,             # sem "unwarping" de perspetiva
                 use_textline_orientation=False,     # sem rotação por linha
-                # ---- thresholds de detecção (calibráveis em config.py) ----
+                # ---- thresholds de deteção (calibráveis em config.py) ----
                 text_det_thresh=config.DET_THRESH,
                 text_det_box_thresh=config.BOX_THRESH,
                 text_rec_score_thresh=config.REC_SCORE_MIN,
@@ -172,15 +168,14 @@ class TextRecognizer:
             raise OCRError(f"Falha na inferência OCR: {exc}") from exc
 
         items: list[DetectedText] = []
+
         for res in results:
             texts = _field(res, "rec_texts", [])
             scores = _field(res, "rec_scores", [])
             boxes = _field(res, "rec_boxes", None)
-            if boxes is None:  # em algumas versões o campo chama-se rec_polys
+            if boxes is None:
                 boxes = _field(res, "rec_polys", [])
-            # Paddle 3.x devolve `rec_boxes` como ndarray (N,4,2): normalizar
-            # para listas Python — `bool(ndarray)` com 2+ elementos levanta
-            # "truth value of an array is ambiguous" no teste abaixo.
+
             texts = [] if texts is None else list(texts)
             scores = [] if scores is None else list(scores)
             boxes = [] if boxes is None else list(boxes)

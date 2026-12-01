@@ -45,9 +45,6 @@ def _grab(region: dict, tag: str, delay_s: float) -> None:
                 "width": region["width"],
                 "height": region["height"],
             }
-            # mss 10.x: to_png recebe BYTES brutos RGB + (w, h) — não o
-            # ScreenShot (a API do mss 9 mudou). BGRA -> RGB, mesma base
-            # de canais de capture.py.
             arr = np.asarray(sct.grab(grab), dtype=np.uint8)  # (H, W, 4) BGRA
             rgb = np.ascontiguousarray(arr[:, :, 2::-1])  # (H, W, 3) RGB
             mss.tools.to_png(

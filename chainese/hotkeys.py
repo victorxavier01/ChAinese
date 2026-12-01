@@ -18,10 +18,10 @@ MOD_ALT = 0x0001
 MOD_CONTROL = 0x0002
 MOD_SHIFT = 0x0004
 MOD_WIN = 0x0008
-MOD_NOREPEAT = 0x0400  # ignora auto-repeat (só relevante em modo register)
+MOD_NOREPEAT = 0x0400
 
 # Códigos de tecla virtual (VK_*) as que usamos
-VK_F8 = 0x77  # VK_F1 = 0x70 ... VK_F10 = 0x79
+VK_F8 = 0x77
 VK_F9 = 0x78
 VK_F10 = 0x79
 VK_Q = 0x51
